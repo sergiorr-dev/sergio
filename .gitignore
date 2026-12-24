@@ -1,0 +1,3 @@
+__pycache__/
+libros/*/originales/
+libros/*/urls.json

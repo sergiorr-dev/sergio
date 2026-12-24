@@ -1,0 +1,260 @@
+{
+ "titulo": "La princesa Vera y el dragón sin fuego",
+ "subtitulo": "Cuento para colorear con 40 dibujos grandes y fáciles para niños y niñas de 3 a 6 años",
+ "titulo_portada": [
+  "La princesa Vera",
+  "y el dragón sin fuego"
+ ],
+ "faja": "Cuento para colorear · 40 dibujos · 3 a 6 años",
+ "serie": "Los cuentos de la princesa Vera",
+ "autor": "PENDIENTE",
+ "idioma": "es",
+ "edad": [
+  3,
+  6
+ ],
+ "precio_usd": 9.99,
+ "referencia": "9ZlMH0hNYZ",
+ "personaje": "Princess Vera (same big curly hair, three-point crown with star, puffy dress with two pockets and chest star, short cape, rain boots) and Chispa, the same chubby baby dragon",
+ "colores": {
+  "fondo": "#cdeefb",
+  "borde": "#5b2a86",
+  "titulo": "#ffd84d"
+ },
+ "contraportada": {
+  "gancho": "¡Un cuento que se colorea!",
+  "texto": "Chispa es un dragón que no sabe echar fuego. La princesa Vera tiene un mapa, una mochila y un plan. ¿Encontrarán juntos su chispa?",
+  "muestras": [
+   3,
+   21,
+   30
+  ],
+  "puntos": [
+   "40 dibujos grandes, con líneas gruesas y espacios amplios",
+   "Una frase corta en cada página para leer juntos",
+   "Dibujos a una sola cara: el dorso queda en blanco",
+   "Formato grande: 21,6 x 27,9 cm"
+  ]
+ },
+ "descripcion": "Chispa es un dragón muy especial: ¡no sabe echar fuego! Por suerte tiene a la princesa Vera, que prepara la mochila, abre el mapa mágico y sale con él a buscar su chispa.\n\nUn cuento completo para leer y colorear, con una frase corta en cada página y un final sobre lo bonito que es ser diferente.\n\n- 40 dibujos originales, con líneas gruesas y espacios amplios para manos pequeñas\n- Una historia que avanza página a página: bosque, lago, playa, feria y montaña\n- Dibujos a una sola cara, con el dorso en blanco\n- Página para escribir el nombre y página para probar los colores\n- Formato grande: 21,6 x 27,9 cm\n\nRecomendado de 3 a 6 años.",
+ "palabras_clave": [
+  "cuento para colorear niños 3 a 6 años",
+  "libro colorear princesas y dragones",
+  "dibujos grandes y fáciles preescolar",
+  "regalo niña 4 años cumpleaños",
+  "colorear unicornios sirenas castillos",
+  "actividades infantil lectura inicial",
+  "cuento sobre ser diferente autoestima"
+ ],
+ "categorias": [
+  "Libros infantiles > Actividades, manualidades y juegos > Libros para colorear",
+  "Libros infantiles > Cuentos de hadas y fantasía > Dragones",
+  "Libros infantiles > Cuentos de hadas y fantasía > Princesas"
+ ],
+ "portada": {
+  "id": "XmYKmcdBfo",
+  "escena": "Vera and Chispa on a flowery hill, Chispa blows bubbles, castle behind"
+ },
+ "laminas": [
+  {
+   "id": "9ZlMH0hNYZ",
+   "texto": "Esta es la princesa Vera. Y este es Chispa, su mejor amigo.",
+   "escena": "Vera waves next to Chispa in front of the castle"
+  },
+  {
+   "id": "BhWkhA4oQR",
+   "texto": "Chispa es un dragón muy especial: ¡no sabe echar fuego!",
+   "escena": "close-up of Chispa blowing hard in a flower garden, one tiny puff of smoke"
+  },
+  {
+   "id": "xSu3xnyjfW",
+   "texto": "—No te preocupes —dice Vera—. ¡Buscaremos tu chispa!",
+   "escena": "Vera kneels and hugs Chispa on a round rug in her bedroom, a window behind"
+  },
+  {
+   "id": "s7H2sTgl8e",
+   "texto": "Vera prepara la mochila: un mapa, una manzana y una linterna.",
+   "escena": "Vera packs an open backpack on her bed with a rolled map, an apple and a flashlight, Chispa helps"
+  },
+  {
+   "id": "s7H2sMUl8e",
+   "texto": "El mapa mágico enseña el camino.",
+   "escena": "Vera and Chispa look at a big unrolled map on the floor with a dotted path, a mountain, a tree and a lake drawn on it"
+  },
+  {
+   "id": "1lC610ir4r",
+   "texto": "¡Adiós, castillo! Empieza la aventura.",
+   "escena": "Vera and Chispa walk across the castle drawbridge, two flags on the towers"
+  },
+  {
+   "id": "JNrcJmJOq4",
+   "texto": "En el jardín, una mariposa les desea suerte.",
+   "escena": "A big butterfly lands on Chispa's nose among three giant flowers, Vera smiles"
+  },
+  {
+   "id": "iGUdiqW3uK",
+   "texto": "Cruzan el puente de piedra, paso a paso.",
+   "escena": "Vera and Chispa cross a small arched stone bridge over a stream with one fish jumping"
+  },
+  {
+   "id": "WD6aWgKcXe",
+   "texto": "En el bosque vive un búho muy sabio.",
+   "escena": "A big owl with glasses sits on a tree branch, Vera and Chispa look up at him"
+  },
+  {
+   "id": "LwFZLtKswO",
+   "texto": "—Prueba con una guindilla —dice el búho.",
+   "escena": "Chispa holds a big chili pepper and looks at it curiously, the owl points with his wing"
+  },
+  {
+   "id": "ksf6shr16B",
+   "texto": "¡Pica, pica! Pero no sale fuego.",
+   "escena": "in the forest, Chispa hops with tongue out after a pepper, Vera offers a bucket, owl on a branch"
+  },
+  {
+   "id": "4RsM4189Aa",
+   "texto": "Unos conejos les invitan a merendar.",
+   "escena": "Vera and Chispa have a picnic with two rabbits on a blanket, carrots, a cake and a teapot"
+  },
+  {
+   "id": "YMNvYP9WeC",
+   "texto": "Llueve, llueve. ¡A saltar en los charcos!",
+   "escena": "Vera and Chispa jump in a puddle, big raindrops, Vera holds an umbrella"
+  },
+  {
+   "id": "dtnbdnmXSL",
+   "texto": "Sale el arcoíris más grande del reino.",
+   "escena": "Vera and Chispa sit on a hill looking at a huge rainbow with wide bands and two clouds"
+  },
+  {
+   "id": "lJqAl5Lgv9",
+   "texto": "Un caracol les enseña a ir despacio.",
+   "escena": "A giant smiling snail with a spiral shell carries Vera and Chispa on its back"
+  },
+  {
+   "id": "O6x0OgNynm",
+   "texto": "En el lago, una rana les presta su barca.",
+   "escena": "Vera and Chispa in a small rowing boat on a lake, a frog with a little hat on a lily pad"
+  },
+  {
+   "id": "eIzqeVfdqL",
+   "texto": "Los patitos nadan detrás en fila.",
+   "escena": "Four ducklings swim in a line behind the small rowing boat with Vera and Chispa"
+  },
+  {
+   "id": "N2gpN4S6D9",
+   "texto": "Bajo el agua, una sirena les saluda.",
+   "escena": "A friendly little mermaid with a long braid and simple tail waves underwater beside a seashell and two fish, no other characters"
+  },
+  {
+   "id": "MB2Fpp5DCm",
+   "texto": "Llegan a la playa. ¡Un castillo de arena!",
+   "escena": "Vera and Chispa build a sand castle with a bucket and shovel, a crab and a starfish"
+  },
+  {
+   "id": "p8GqdB9ehw",
+   "texto": "Un cangrejo baila al ritmo del tambor.",
+   "escena": "Vera plays a small drum, a happy crab dances, Chispa claps, a palm tree"
+  },
+  {
+   "id": "JNr0yNtOq4",
+   "texto": "El unicornio Nube les lleva al galope.",
+   "escena": "Vera and Chispa ride a gentle unicorn with a wavy mane, small flowers on the ground"
+  },
+  {
+   "id": "Sy5nw1KUb8",
+   "texto": "En el pueblo huele a pan recién hecho.",
+   "escena": "Vera and Chispa at a village bakery window with loaves, a cake and pretzels, a smiling baker bear with a chef hat"
+  },
+  {
+   "id": "yijV4UQPW9",
+   "texto": "La panadera pregunta: —¿Me ayudáis con la tarta?",
+   "escena": "Vera decorates a big three-tier cake with strawberries, Chispa holds a spoon, both wearing aprons"
+  },
+  {
+   "id": "gObzULQSXO",
+   "texto": "¡Hay feria! Vera y Chispa suben al tiovivo.",
+   "escena": "Vera and Chispa ride carousel horses under a striped carousel roof"
+  },
+  {
+   "id": "BhWk8XMoQR",
+   "texto": "Un globo gigante les lleva por el cielo.",
+   "escena": "Vera and Chispa in the basket of a big hot air balloon with stars on it, clouds"
+  },
+  {
+   "id": "jUQZlspLD0",
+   "texto": "Desde arriba, el reino parece de juguete.",
+   "escena": "View of a tiny kingdom from above with small houses, trees, a river and a castle, Vera and Chispa sit on a cloud"
+  },
+  {
+   "id": "JNr0P4oOq4",
+   "texto": "El dragón abuelo vive en la montaña.",
+   "escena": "A big old friendly dragon with a long beard and round glasses sits at a cave entrance, Vera and Chispa look up"
+  },
+  {
+   "id": "UPKYJPKwny",
+   "texto": "—Yo también tardé en encontrar mi fuego —les cuenta.",
+   "escena": "The big old friendly dragon shows an open picture book to Vera and Chispa, sitting together"
+  },
+  {
+   "id": "Sy5n79NUb8",
+   "texto": "Chispa practica: soplar, soplar y soplar.",
+   "escena": "Chispa blows hard at a pinwheel held by Vera, the pinwheel spins"
+  },
+  {
+   "id": "XmYKmzMBfo",
+   "texto": "¡Sale una pompa! ¡Y otra! ¡Y otra más!",
+   "escena": "on a mountain top Chispa on a rock blows bubbles from his mouth, Vera jumps with joy"
+  },
+  {
+   "id": "s7HASNEl8e",
+   "texto": "Las pompas flotan sobre las montañas.",
+   "escena": "Big bubbles float over simple mountains, Vera and Chispa run after them"
+  },
+  {
+   "id": "rgE3L4Qxtc",
+   "texto": "Dentro de cada pompa cabe un deseo.",
+   "escena": "One giant bubble with a star, a heart and a flower inside it, Vera and Chispa touch it"
+  },
+  {
+   "id": "VXZQpEvMMU",
+   "texto": "Un osito triste ve las pompas y sonríe.",
+   "escena": "A small bear cub smiles sitting on a log as bubbles float around him, Vera and Chispa next to him"
+  },
+  {
+   "id": "vQplCloa47",
+   "texto": "Cae la noche. Las luciérnagas alumbran el camino.",
+   "escena": "Vera carries a lantern, Chispa walks beside her, big fireflies, crescent moon and stars, white background"
+  },
+  {
+   "id": "nV9vcCqYQD",
+   "texto": "Duermen en una casa en el árbol.",
+   "escena": "A cozy tree house with a rope ladder and round window, Vera and Chispa sleep inside under a blanket, crescent moon"
+  },
+  {
+   "id": "KLaNLfJkqp",
+   "texto": "Por la mañana, ¡todos quieren pompas!",
+   "escena": "Rabbit, owl, frog and crab cheer around Chispa who blows bubbles"
+  },
+  {
+   "id": "w4kWOpK7EI",
+   "texto": "De vuelta en el castillo, hay una gran fiesta.",
+   "escena": "Castle hall with bunting and balloons, Vera and Chispa enter, a kind king and queen with open arms"
+  },
+  {
+   "id": "huDsfy9vqL",
+   "texto": "Vera y Chispa bailan sin parar.",
+   "escena": "Vera and Chispa dance holding hands, musical notes and balloons around"
+  },
+  {
+   "id": "IfTxhOWtvE",
+   "texto": "Chispa recibe una corona: ¡el dragón de las pompas!",
+   "escena": "Vera places a small crown on Chispa's head, he stands proudly on a cushion"
+  },
+  {
+   "id": "LwF2gpjswO",
+   "texto": "Ser diferente es el mejor superpoder. Fin.",
+   "escena": "Vera and Chispa hug on a castle balcony, bubbles and hearts float around"
+  }
+ ]
+}

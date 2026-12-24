@@ -1,0 +1,79 @@
+{
+ "titulo": "Mika, la nutria exploradora",
+ "subtitulo": "Libro para colorear con 40 dibujos grandes y fáciles para niños y niñas de 3 a 6 años",
+ "titulo_portada": [
+  "Mika",
+  "la nutria exploradora"
+ ],
+ "faja": "40 dibujos para colorear · 3 a 6 años",
+ "serie": "Las aventuras de Mika",
+ "autor": "PENDIENTE",
+ "idioma": "es",
+ "edad": [
+  3,
+  6
+ ],
+ "precio_usd": 9.99,
+ "referencia": "bxhy0ia5Y2",
+ "personaje": "the exact same otter as the reference image (hat with one leaf, scarf, backpack)",
+ "colores": {
+  "fondo": "#bfeaf7",
+  "borde": "#14505c",
+  "titulo": "#ffd84d"
+ },
+ "contraportada": {
+  "gancho": "¡Explora y colorea con Mika!",
+  "texto": "PENDIENTE",
+  "muestras": [
+   1,
+   5,
+   6
+  ],
+  "puntos": [
+   "PENDIENTE"
+  ]
+ },
+ "descripcion": "PENDIENTE",
+ "palabras_clave": [
+  "PENDIENTE"
+ ],
+ "categorias": [
+  "PENDIENTE"
+ ],
+ "portada": {
+  "id": "bxhyT2E5Y2",
+  "escena": "canoe on a turquoise river, colour"
+ },
+ "laminas": [
+  {
+   "id": "bxhy0ia5Y2",
+   "texto": "¡Hola! Soy Mika, la nutria exploradora.",
+   "escena": "Mika waves by the river"
+  },
+  {
+   "id": "791Yvz3JAL",
+   "texto": "Mika rema por el río tranquilo.",
+   "escena": "canoe with duck"
+  },
+  {
+   "id": "O6xcfcLynm",
+   "texto": "¡Un caracol! Hay que mirarlo de cerca.",
+   "escena": "magnifying glass and snail"
+  },
+  {
+   "id": "WD6vsCLcXe",
+   "texto": "Una nube dulce junto a la hoguera.",
+   "escena": "campfire"
+  },
+  {
+   "id": "CqXgGO9EEy",
+   "texto": "Bajo el mar vive una tortuga.",
+   "escena": "snorkel with turtle"
+  },
+  {
+   "id": "6ASpHtgiJO",
+   "texto": "¡Desde el globo se ve todo!",
+   "escena": "hot air balloon"
+  }
+ ]
+}
