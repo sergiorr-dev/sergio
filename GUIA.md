@@ -72,5 +72,6 @@ pip install -r herramientas/requirements.txt
 python3 herramientas/kdp.py hoy                  # qué toca
 python3 herramientas/kdp.py montar LIBRO         # crea los PDF y la ficha
 python3 herramientas/kdp.py validar LIBRO        # comprueba las normas de KDP
+python3 herramientas/kdp.py casa LIBRO           # PDF A4 para imprimir en casa
 python3 herramientas/kdp.py enviado LIBRO        # anota la subida
 ```

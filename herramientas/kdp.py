@@ -5,6 +5,7 @@
   kdp.py descargar LIBRO          baja las imágenes listadas en LIBRO/urls.json
   kdp.py montar LIBRO             crea interior.pdf, cubierta.pdf, vista-previa.png y ficha.md
   kdp.py validar LIBRO            comprueba el libro contra las normas de KDP
+  kdp.py casa LIBRO               crea para-imprimir-A4.pdf para la impresora de casa
   kdp.py enviado LIBRO [FECHA]    anota que lo has enviado a KDP (AAAA-MM-DD, hoy por defecto)
 
 LIBRO es una carpeta de libros/ con un libro.json. Formato: 8,5 x 11 pulgadas,
@@ -299,6 +300,28 @@ def montar_cubierta(carpeta, libro):
     c.save()
 
 
+def casa(carpeta, libro):
+    """PDF en A4 para la impresora de casa: portada, dueño, dibujos y prueba de colores, sin dorsos en blanco."""
+    from pypdf import PdfReader, PdfWriter, Transformation
+    from pypdf.generic import RectangleObject
+    interior = PdfReader(carpeta / "interior.pdf").pages
+    portada = PdfReader(carpeta / "cubierta.pdf").pages[0]
+    n = len(libro["laminas"])
+    x0 = (SANGRADO + ANCHO + paginas_totales(libro) * LOMO_POR_PAGINA) * IN
+    w, h, aw, ah = ANCHO * IN, ALTO * IN, 595.28, 841.89
+    origen = [(portada, x0, SANGRADO * IN, 0.92)]       # margen para que la impresora no recorte
+    origen += [(interior[i], 0, 0, aw / w) for i in [2, *range(4, 4 + 2 * n, 2), 4 + 2 * n]]
+    doc = PdfWriter()
+    for pag, x, y, esc in origen:
+        pag.cropbox = pag.trimbox = pag.mediabox = RectangleObject((x, y, x + w, y + h))
+        hoja = doc.add_blank_page(aw, ah)
+        hoja.merge_transformed_page(pag, Transformation().translate(-x, -y).scale(esc).translate(
+            (aw - w * esc) / 2, (ah - h * esc) / 2))
+    doc.compress_identical_objects(remove_unreferenced=True)
+    doc.write(carpeta / "para-imprimir-A4.pdf")
+    print(f"para-imprimir-A4.pdf: {len(doc.pages)} hojas")
+
+
 def vista_previa(carpeta, libro):
     import pypdfium2 as pdfium
     cub = pdfium.PdfDocument(str(carpeta / "cubierta.pdf"))[0].render(scale=0.9).to_pil()
@@ -520,7 +543,7 @@ def main():
     a = sys.argv[1:]
     if a == ["hoy"]:
         return hoy()
-    ordenes = {"descargar": descargar, "montar": montar, "validar": validar, "enviado": enviado}
+    ordenes = {"descargar": descargar, "montar": montar, "validar": validar, "casa": casa, "enviado": enviado}
     if len(a) < 2 or a[0] not in ordenes:
         sys.exit(__doc__)
     if ordenes[a[0]](*cargar(a[1]), *a[2:]) is False:
