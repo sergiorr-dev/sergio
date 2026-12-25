@@ -6,6 +6,7 @@
   kdp.py montar LIBRO             crea interior.pdf, cubierta.pdf, vista-previa.png y ficha.md
   kdp.py validar LIBRO            comprueba el libro contra las normas de KDP
   kdp.py casa LIBRO               crea para-imprimir-A4.pdf para la impresora de casa
+  kdp.py bolso LIBRO              crea el librito A6 de bolso (4 páginas por A4)
   kdp.py enviado LIBRO [FECHA]    anota que lo has enviado a KDP (AAAA-MM-DD, hoy por defecto)
 
 LIBRO es una carpeta de libros/ con un libro.json. Formato: 8,5 x 11 pulgadas,
@@ -53,9 +54,9 @@ pdfmetrics.registerFont(TTFont("Texto", str(RAIZ / "herramientas/fuentes/Patrick
 
 TEXTOS = {
     "es": {"dueno": "Este libro pertenece a:", "colores": "Prueba aquí tus colores",
-           "derechos": "Todos los derechos reservados."},
+           "derechos": "Todos los derechos reservados.", "libre": "Dibuja aquí tu aventura"},
     "en": {"dueno": "This book belongs to:", "colores": "Test your colors here",
-           "derechos": "All rights reserved."},
+           "derechos": "All rights reserved.", "libre": "Draw your own adventure"},
 }
 
 
@@ -322,6 +323,87 @@ def casa(carpeta, libro):
     print(f"para-imprimir-A4.pdf: {len(doc.pages)} hojas")
 
 
+def bolso(carpeta, libro):
+    """Librito A6 con 4 páginas por A4, a una y a doble cara.
+
+    Las páginas van repartidas para cortar todas las hojas juntas en cuatro montones
+    y apilarlos (arriba izq., arriba der., abajo izq., abajo der.) sin reordenar nada.
+    """
+    from pypdf import PdfReader, PdfWriter, Transformation
+    from pypdf.generic import RectangleObject
+    interior = PdfReader(carpeta / "interior.pdf").pages
+    portada = PdfReader(carpeta / "cubierta.pdf").pages[0]
+    n = len(libro["laminas"])
+    x0 = (SANGRADO + ANCHO + paginas_totales(libro) * LOMO_POR_PAGINA) * IN
+    w, h, aw, ah = ANCHO * IN, ALTO * IN, 595.28, 841.89
+    cw, ch = aw / 2, ah / 2
+    dibujos = [4 + 2 * i for i in range(n)]
+    colores = 4 + 2 * n
+    LIBRE = "libre"  # página "Dibuja aquí tu aventura"
+
+    def generar(nombre, paginas, caras):
+        por_hoja = 4 * caras
+        paginas = paginas + [LIBRE] * (-len(paginas) % por_hoja)
+        hojas = len(paginas) // por_hoja
+        # capa con guías de corte, números y páginas libres
+        capa_pdf = BytesIO()
+        c = canvas.Canvas(capa_pdf, pagesize=(aw, ah))
+        plan = []
+        for hoja in range(hojas):
+            for cara in range(caras):
+                puestos = []
+                for q in range(4):
+                    k = (q * hojas + hoja) * caras + cara
+                    fila, col = divmod(q, 2)
+                    if cara:
+                        col = 1 - col      # el reverso va en espejo (giro por el lado largo)
+                    x, y = col * cw, (1 - fila) * ch
+                    lomo = 8 if cara == 0 else -8   # sitio para la grapa
+                    puestos.append((paginas[k], x, y, lomo))
+                    if paginas[k] == LIBRE:
+                        c.setFont("Titulo", 13)
+                        c.drawCentredString(x + cw / 2 + lomo, y + ch - 45, TEXTOS[libro["idioma"]]["libre"])
+                        c.setLineWidth(1)
+                        c.roundRect(x + 24 + lomo, y + 32, cw - 48, ch - 92, 10)
+                    if k and paginas[k] is not None:
+                        c.setFont("Texto", 9)
+                        c.drawCentredString(x + cw / 2 + lomo, y + 15, str(k + 1))
+                c.setStrokeGray(0.6)
+                c.setLineWidth(0.4)
+                c.setDash(3, 4)
+                c.line(cw, 0, cw, ah)
+                c.line(0, ch, aw, ch)
+                c.setDash()
+                c.setStrokeGray(0)
+                c.showPage()
+                plan.append(puestos)
+        c.save()
+        capas = PdfReader(capa_pdf).pages
+        doc = PdfWriter()
+        for puestos, capa in zip(plan, capas, strict=True):
+            a4 = doc.add_blank_page(aw, ah)
+            for que, x, y, lomo in puestos:
+                if que in (None, LIBRE):
+                    continue
+                if que == "portada":
+                    pag, ox, oy, esc, lomo = portada, x0, SANGRADO * IN, 0.45, 0
+                else:
+                    pag, ox, oy, esc = interior[que], 0, 0, 0.475
+                pag.cropbox = pag.trimbox = pag.mediabox = RectangleObject((ox, oy, ox + w, oy + h))
+                a4.merge_transformed_page(pag, Transformation().translate(-ox, -oy).scale(esc).translate(
+                    x + (cw - w * esc) / 2 + lomo, y + (ch - h * esc) / 2))
+            a4.merge_page(capa)
+        doc.compress_identical_objects(remove_unreferenced=True)
+        doc.write(carpeta / nombre)
+        print(f"{nombre}: {hojas} hojas A4, {len(paginas)} páginas")
+
+    generar("bolso-una-cara.pdf", ["portada", 2, *dibujos, colores], 1)
+    # a doble cara: el dorso de la portada y el de la última hoja quedan en blanco
+    cuerpo = ["portada", None, 2, *dibujos, colores]
+    cuerpo += [LIBRE] * ((-len(cuerpo) - 1) % 8) + [None]
+    generar("bolso-doble-cara.pdf", cuerpo, 2)
+
+
 def vista_previa(carpeta, libro):
     import pypdfium2 as pdfium
     cub = pdfium.PdfDocument(str(carpeta / "cubierta.pdf"))[0].render(scale=0.9).to_pil()
@@ -543,7 +625,7 @@ def main():
     a = sys.argv[1:]
     if a == ["hoy"]:
         return hoy()
-    ordenes = {"descargar": descargar, "montar": montar, "validar": validar, "casa": casa, "enviado": enviado}
+    ordenes = {"descargar": descargar, "montar": montar, "validar": validar, "casa": casa, "bolso": bolso, "enviado": enviado}
     if len(a) < 2 or a[0] not in ordenes:
         sys.exit(__doc__)
     if ordenes[a[0]](*cargar(a[1]), *a[2:]) is False:
